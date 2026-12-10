@@ -2,7 +2,6 @@
 
 from pathlib import Path
 import pandas as pd
-import yfinance as yf
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RAW_DATA_DIR = PROJECT_ROOT / "data" / "raw"
@@ -42,6 +41,8 @@ def fetch_close_prices(
     if cache_path.exists() and not force_download:
         df = pd.read_csv(cache_path, index_col=0, parse_dates=True)
     else:
+        import yfinance as yf
+
         df = yf.download(
             ticker,
             start=start,
