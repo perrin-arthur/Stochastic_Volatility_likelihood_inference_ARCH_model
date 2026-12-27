@@ -2,7 +2,7 @@
 
 import numpy as np
 import pandas as pd 
-from .loader import fetch_close_prices
+from .loader import PROJECT_ROOT, fetch_close_prices
 
 def simulating_sv(n,mu,phi,sigma_eta, seed=None) -> tuple[np.ndarray,np.ndarray]:
 
@@ -33,10 +33,21 @@ def compute_returns(prices) -> np.ndarray:
 
     return returns
     
-def load_market_data(ticker="^FTSE100",start="2008-01-01",end=pd.Timestamp.now().strftime("%Y-%m-%d")) -> pd.Series:
+def load_market_data(ticker="^FTSE",start="2008-01-01",end="2025-12-31") -> pd.Series:
     prices = fetch_close_prices(ticker=ticker, start=start, end=end)
     data_returns = compute_returns(prices)
-    return data_returns    
+    return pd.Series(data_returns, index=prices.index[1:], name=ticker)
+
+def load_sterling_data() -> pd.Series:
+    """Load the GBP/USD daily returns used in the paper, centred as in Eq. 8.
+
+    Source: R package tsbugs, Koopman's svpdx.dat series, GBP/USD from 1981-10-02 to 1985-06-28.
+    The file already contains log-returns x100 (945 observations), so only the mean is removed.
+    """
+    raw_returns = pd.read_csv(PROJECT_ROOT / "data" / "svpdx.csv", index_col="date", parse_dates=True)["pdx"]
+    returns = raw_returns - raw_returns.mean()
+
+    return returns
     
 
     
