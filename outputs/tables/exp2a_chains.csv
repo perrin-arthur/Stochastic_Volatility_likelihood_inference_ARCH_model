@@ -1,0 +1,13 @@
+prior,sampler,seed,accept_phi,accept_h,old_value_kept,sd_log_weights,effective_share
+"flat, phi < 0.995",single-move,1,0.867184,0.996538,0,,
+"flat, phi < 0.995",single-move,2,0.869278,0.996488,0,,
+"flat, phi < 0.995",mixture,1,0.869752,,,0.939434,0.43375
+"flat, phi < 0.995",mixture,2,0.870101,,,0.939744,0.434089
+"N(0, 10)",single-move,1,0.881187,0.996523,0,,
+"N(0, 10)",single-move,2,0.879483,0.996562,0,,
+"N(0, 10)",mixture,1,0.881756,,,0.937837,0.435269
+"N(0, 10)",mixture,2,0.880959,,,0.938926,0.432735
+flat,single-move,1,0.87994,0.996544,0,,
+flat,single-move,2,0.879103,0.996558,0,,
+flat,mixture,1,0.88166,,,0.937035,0.433462
+flat,mixture,2,0.881276,,,0.938423,0.432129

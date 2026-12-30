@@ -1,0 +1,3 @@
+sampler,microseconds_per_sweep,paper_seconds_per_100_sweeps,inefficiency_sigma_eta,ms_per_independent_draw,paper_s_per_independent_draw
+single-move,63.3761,0.58295,420.151,26.6275,2.25485
+mixture,139.252,2.0498,159.473,22.207,3.1858
